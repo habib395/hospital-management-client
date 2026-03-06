@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Sidebar from "@/components/shared/Sidebar";
 import { useAppSelector } from "@/redux/hooks";
-import { Menu, X, Bell, User } from "lucide-react";
-
+import { Menu, Bell, User } from "lucide-react"; 
 interface AdminLayoutProps {
   children: React.ReactNode;
 }
@@ -24,7 +23,15 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
       {/* main component */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         <header className="h-[70px] bg-white border-b flex items-center justify-between px-6 shrink-0 z-20 shadow-sm">
+          
           <div className="flex items-center gap-4">
+            <button 
+              className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition"
+              onClick={() => setIsSidebarOpen(true)}
+            >
+              <Menu size={24} />
+            </button>
+
             <h1 className="text-lg font-semibold text-gray-700 hidden md:block">
               Welcome back,{" "}
               <span className="text-green-600">{user?.name || "Admin"}</span>
